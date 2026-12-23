@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كل سنة وإنتِ طيبة يا موووو ✨ 2027</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#141c33;
+      --card-2:#1b2542;
+      --gold:#f5c542;
+      --pink:#ff7eb6;
+      --text:#f8fafc;
+      --muted:#cbd5e1;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+      background:radial-gradient(circle at top,#1e2952 0%,var(--bg) 60%);
+      color:var(--text);
+      line-height:1.7;
+    }
+    .wrap{max-width:1040px;margin:0 auto;padding:28px 16px 60px}
+    .hero{
+      background:linear-gradient(145deg,rgba(245,197,66,.14),rgba(255,126,182,.10));
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:24px;
+      padding:32px 22px;
+      text-align:center;
+      box-shadow:0 20px 50px rgba(0,0,0,.35);
+    }
+    .badge{
+      display:inline-block;
+      background:rgba(245,197,66,.16);
+      color:var(--gold);
+      border:1px solid rgba(245,197,66,.35);
+      padding:6px 14px;
+      border-radius:999px;
+      font-size:14px;
+      margin-bottom:12px;
+    }
+    h1{margin:0 0 12px;font-size:clamp(28px,6vw,44px);color:var(--gold)}
+    .msg{max-width:680px;margin:0 auto 18px;font-size:18px;color:var(--text)}
+    .sub{max-width:620px;margin:0 auto;font-size:15px;color:var(--muted)}
+    .controls{
+      display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:24px 0 10px;
+    }
+    .btn{
+      background:var(--card-2);color:var(--text);border:1px solid rgba(255,255,255,.15);
+      padding:10px 16px;border-radius:12px;font-size:14px;cursor:pointer;
+    }
+    .btn.active,.btn:hover{background:var(--gold);color:#0b1020;font-weight:700;border-color:var(--gold)}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:16px;
+      margin-top:22px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid rgba(255,255,255,.09);
+      border-radius:18px;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      transition:transform .2s ease,border-color .2s ease;
+    }
+    .card:hover{transform:translateY(-4px);border-color:rgba(245,197,66,.5)}
+    .card img{width:100%;height:185px;object-fit:cover;cursor:pointer;background:#0f172a}
+    .body{padding:14px 16px 18px;text-align:right}
+    .top-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+    .month{color:var(--gold);font-weight:800;font-size:17px}
+    .tag{font-size:12px;color:var(--pink);background:rgba(255,126,182,.12);padding:2px 9px;border-radius:999px}
+    .cap{margin:0;color:var(--muted);font-size:14px}
+    .letter{
+      margin-top:34px;
+      background:var(--card);
+      border-right:4px solid var(--pink);
+      border-radius:16px;
+      padding:22px;
+    }
+    .letter h2{margin:0 0 10px;color:var(--pink);font-size:22px}
+    footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px}
+    .modal{
+      position:fixed;inset:0;background:rgba(0,0,0,.85);
+      display:none;align-items:center;justify-content:center;padding:18px;z-index:99;
+    }
+    .modal.open{display:flex}
+    .modal-box{max-width:720px;width:100%;background:var(--card);border-radius:18px;overflow:hidden;text-align:center}
+    .modal-box img{width:100%;max-height:70vh;object-fit:contain;background:#000}
+    .modal-foot{padding:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .close{background:var(--gold);color:#0b1020;border:0;padding:8px 16px;border-radius:10px;font-weight:700;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="badge">✨ سنة جديدة 2027 ✨</div>
+      <h1>كل سنة وإنتِ طيبة يا موووو يا حياتي</h1>
+      <p class="msg">يا رب 2027 تكون سنة ضحكة من القلب، وراحة بال، وأيام حلوة تشبهك وتفرحك دايمًا.</p>
+      <p class="sub">عملت لك الصفحة دي فيها 12 صورة لشهور السنة.. اضغطي على أي صورة تشوفيها أوضح.</p>
+      <div class="controls">
+        <button class="btn active" onclick="filterSeason('all',this)">كل الشهور (12)</button>
+        <button class="btn" onclick="filterSeason('winter',this)">الشتاء</button>
+        <button class="btn" onclick="filterSeason('spring',this)">الربيع</button>
+        <button class="btn" onclick="filterSeason('summer',this)">الصيف</button>
+        <button class="btn" onclick="filterSeason('autumn',this)">الخريف</button>
+      </div>
+    </section>
+
+    <section class="grid" id="album"></section>
+
+    <section class="letter">
+      <h2>رسالة صغيرة ليكِ</h2>
+      <p>وجودك في أي سنة بيخليها أهدى وأجمل. مهما عدّت الأيام، بتمنالك دايمًا خطوات ثابتة، ونجاح يفرحك، وناس تحبك بصدق.</p>
+    </section>
+
+    <footer>مصنوع بحب لـ موووو • 2027</footer>
+  </div>
+
+  <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box">
+      <img id="modalImg" src="" alt="">
+      <div class="modal-foot">
+        <span id="modalText"></span>
+        <button class="close" onclick="closeModal()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const months = [
+      {m:"يناير",s:"winter",t:"بداية",c:"بداية هادية ونضيفة لسنة كلها أمل.",img:"https://images.unsplash.com/photo-1513151233558-d860c5398176?w=800"},
+      {m:"فبراير",s:"winter",t:"دفء",c:"أيام باردة من بره بس دافية بالقلوب.",img:"https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=800"},
+      {m:"مارس",s:"spring",t:"نور",c:"الربيع بيفتح والضحكة بترجع أسهل.",img:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800"},
+      {m:"أبريل",s:"spring",t:"ورد",c:"تفاصيل صغيرة بتفرح القلب من غير سبب.",img:"https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?w=800"},
+      {m:"مايو",s:"spring",t:"صفاء",c:"هواء نضيف وطاقة حلوة تكمل بيها السنة.",img:"https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800"},
+      {m:"يونيو",s:"summer",t:"شمس",c:"بداية الصيف والرحلات واللمة الحلوة.",img:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800"},
+      {m:"يوليو",s:"summer",t:"بحر",c:"موج وروقان وذكريات ما تتنسيش.",img:"https://images.unsplash.com/photo-1473116763249-2faaef81ccda?w=800"},
+      {m:"أغسطس",s:"summer",t:"سهر",c:"ليالي صيف طويلة وكلام كتير حلو.",img:"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800"},
+      {m:"سبتمبر",s:"autumn",t:"توازن",c:"نراجع اللي فات ونرتب اللي جاي بهدوء.",img:"https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800"},
+      {m:"أكتوبر",s:"autumn",t:"ألوان",c:"خريف بألوان دافية وذوق مختلف.",img:"https://images.unsplash.com/photo-1477414348463-614734d7160d?w=800"},
+      {m:"نوفمبر",s:"autumn",t:"سكينة",c:"قهوة دافية وراحة بال قبل آخر السنة.",img:"https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800"},
+      {m:"ديسمبر",s:"winter",t:"ختام",c:"ختام يليق بسنة حلوة واستعداد للي جاي.",img:"https://images.unsplash.com/photo-1482517967863-00e15c9b44be?w=800"}
+    ];
+
+    const album = document.getElementById("album");
+
+    function render(list){
+      album.innerHTML = list.map(item => `
+        <article class="card">
+          <img src="${item.img}" alt="${item.m}" onclick="openModal('${item.img}','${item.m} — ${item.c}')">
+          <div class="body">
+            <div class="top-row">
+              <span class="month">${item.m}</span>
+              <span class="tag">${item.t}</span>
+            </div>
+            <p class="cap">${item.c}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function filterSeason(season, btn){
+      document.querySelectorAll(".btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render(season === "all" ? months : months.filter(x => x.s === season));
+    }
+
+    function openModal(src, text){
+      document.getElementById("modalImg").src = src;
+      document.getElementById("modalText").textContent = text;
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function closeModal(){
+      document.getElementById("modal").classList.remove("open");
+    }
+
+    render(months);
+  </script>
+</body>
+</html>
